@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Guia do app · SkyRail L17 Manutenção</title>
+<style>
+  :root { --bg: #f9fafb; --fg: #111827; --muted: #4b5563; --card: #fff; --border: #e5e7eb; --accent: #b45309; --ok: #047857; --ok-bg: #ecfdf5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111827; --fg: #f3f4f6; --muted: #9ca3af; --card: #1f2937; --border: #374151; --accent: #f59e0b; --ok: #34d399; --ok-bg: #064e3b; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 24px 16px 8px; max-width: 1040px; margin: 0 auto; }
+  header h1 { margin: 0 0 4px; font-size: 1.6rem; line-height: 1.2; }
+  header p { margin: 0; color: var(--muted); }
+  nav.indice { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--border); }
+  nav.indice ul { list-style: none; margin: 0 auto; padding: 8px 16px; max-width: 1040px; display: flex; gap: 8px; overflow-x: auto; }
+  nav.indice a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; color: var(--fg); text-decoration: none; white-space: nowrap; background: var(--card); font-weight: 600; font-size: .95rem; }
+  nav.indice a:hover, nav.indice a:focus-visible { border-color: var(--accent); color: var(--accent); }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 16px 48px; }
+  section { margin-top: 28px; scroll-margin-top: 80px; }
+  h2 { font-size: 1.25rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  .tabela { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .tabela th, .tabela td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--border); }
+  .tabela th { font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: color-mix(in srgb, var(--border) 35%, var(--card)); }
+  .tabela tr:last-child td { border-bottom: none; }
+  .tabela td:first-child { font-weight: 600; }
+  .tabela ol, .tabela ul { margin: 0; padding-left: 20px; }
+  .tabela li + li { margin-top: 2px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .8rem; font-weight: 700; background: var(--ok-bg); color: var(--ok); white-space: nowrap; }
+  .msg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; background: color-mix(in srgb, var(--border) 40%, transparent); padding: 1px 6px; border-radius: 6px; }
+  /* Celular: cada linha da tabela vira um cartão, com o rótulo da coluna antes do valor */
+  @media (max-width: 719px) {
+    .tabela, .tabela tbody, .tabela tr, .tabela td { display: block; width: 100%; }
+    .tabela { border: none; background: none; }
+    .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .tabela tr { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; padding: 4px 0; }
+    .tabela td { border-bottom: none; padding: 6px 14px; }
+    .tabela td::before { content: attr(data-rotulo); display: block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+    .tabela td:first-child { font-size: 1.05rem; padding-top: 10px; }
+    .tabela td:first-child::before { display: none; }
+  }
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } header h1 { font-size: 2rem; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0 0 12px; color: var(--muted); }
+  .botao { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+  .botao.sec { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+  .aviso { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+  footer { max-width: 1040px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SkyRail L17 Manutenção</h1>
+  <p>Guia rápido do app de manutenção da Linha 17 Ouro: o que ele faz, como usar, erros já tratados e onde mandar sugestões.</p>
+</header>
+
+<nav class="indice" aria-label="Seções">
+  <ul>
+    <li><a href="#app">O app</a></li>
+    <li><a href="#uso">Como usar</a></li>
+    <li><a href="#erros">Erros já tratados</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="app">
+    <h2>Como é o app</h2>
+    <p class="sub">Feito para o celular, com uma mão, em campo. Funciona sem internet depois do primeiro acesso. As telas de gestão também abrem no PC.</p>
+    <table class="tabela">
+      <thead><tr><th>Tela</th><th>Para que serve</th><th>Quem usa</th></tr></thead>
+      <tbody>
+        <tr><td data-rotulo="Tela">Relatório</td><td data-rotulo="Para que serve">Registrar as corretivas e preventivas do dia, com tempos, equipe e fotos, e gerar o PDF (relatório, OS ou RM).</td><td data-rotulo="Quem usa">Técnico</td></tr>
+        <tr><td data-rotulo="Tela">Preventivas</td><td data-rotulo="Para que serve">Preencher o checklist da preventiva (OK / NOK, medições, ocorrências) já montado para cada sistema.</td><td data-rotulo="Quem usa">Técnico</td></tr>
+        <tr><td data-rotulo="Tela">Passagem de turno</td><td data-rotulo="Para que serve">Fechar o turno. As atividades enviadas entram sozinhas; o PDF e o texto do e-mail saem prontos.</td><td data-rotulo="Quem usa">Técnico e supervisor</td></tr>
+        <tr><td data-rotulo="Tela">Documentos</td><td data-rotulo="Para que serve">Baixar os PDFs gerados no app, separados por dia e turno.</td><td data-rotulo="Quem usa">Todos os usuários ativos</td></tr>
+        <tr><td data-rotulo="Tela">Minha assinatura</td><td data-rotulo="Para que serve">Cadastrar a própria assinatura. Ela só entra num documento quando a pessoa toca em “Assinar”.</td><td data-rotulo="Quem usa">Todos</td></tr>
+        <tr><td data-rotulo="Tela">Meu perfil</td><td data-rotulo="Para que serve">Conferir nome, RE, perfil e a versão do app antes de enviar.</td><td data-rotulo="Quem usa">Todos</td></tr>
+        <tr><td data-rotulo="Tela">Pedidos de reprogramação</td><td data-rotulo="Para que serve">Aprovar ou recusar os pedidos de nova data para atividades.</td><td data-rotulo="Quem usa">Administrador (no PC)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="uso">
+    <h2>Como utilizar</h2>
+    <p class="sub">Os passos mais comuns, na ordem em que acontecem.</p>
+    <table class="tabela">
+      <thead><tr><th>Tarefa</th><th>Passo a passo</th></tr></thead>
+      <tbody>
+        <tr><td data-rotulo="Tarefa">Instalar no celular</td><td data-rotulo="Passo a passo"><ol><li>Abra o link do app (fornecido pela supervisão) no Chrome (Android) ou Safari (iPhone).</li><li>No menu do navegador, toque em <b>Adicionar à tela inicial</b>.</li><li>Abra sempre pelo ícone.</li></ol></td></tr>
+        <tr><td data-rotulo="Tarefa">Primeiro acesso</td><td data-rotulo="Passo a passo"><ol><li>Entre com a sua <b>matrícula (RE)</b> e a senha provisória.</li><li>Troque a senha por uma só sua.</li><li>Leia a <b>política de uso</b>, marque “Li e aceito” e toque em <b>Aceitar e continuar</b> (precisa de internet).</li></ol></td></tr>
+        <tr><td data-rotulo="Tarefa">Cadastrar a assinatura</td><td data-rotulo="Passo a passo"><ol><li>Menu → <b>Minha assinatura</b>.</li><li>Assine com o dedo ou envie uma foto em fundo branco e salve.</li></ol></td></tr>
+        <tr><td data-rotulo="Tarefa">Registrar uma atividade</td><td data-rotulo="Passo a passo"><ol><li>Menu → <b>Relatório</b>, escolha o dia e a categoria.</li><li>Toque em <b>+ Nova corretiva</b> ou <b>+ Nova preventiva</b> e preencha.</li><li>Toque em <b>Enviar</b>. Depois, <b>Assinar</b> e <b>PDF</b>.</li></ol></td></tr>
+        <tr><td data-rotulo="Tarefa">Fazer uma preventiva</td><td data-rotulo="Passo a passo"><ol><li>Menu → <b>Preventivas</b> → <b>+ Nova preventiva</b>.</li><li>Escolha o sistema e a preventiva; o checklist abre montado.</li><li>Preencha, toque em <b>Enviar</b>, depois <b>Assinar</b> e <b>PDF</b>.</li></ol></td></tr>
+        <tr><td data-rotulo="Tarefa">Passar o turno</td><td data-rotulo="Passo a passo"><ol><li>Menu → <b>Passagem de turno</b> (abre no dia e turno atuais).</li><li>Confira as atividades e preencha o encerramento.</li><li>Toque em <b>Enviar</b>, depois <b>PDF</b> ou <b>E-mail</b>.</li></ol></td></tr>
+        <tr><td data-rotulo="Tarefa">Corrigir algo já enviado</td><td data-rotulo="Passo a passo"><ol><li>Abra o registro na lista, ajuste e envie de novo.</li><li>O servidor guarda a versão anterior.</li></ol></td></tr>
+        <tr><td data-rotulo="Tarefa">Trabalhar sem internet</td><td data-rotulo="Passo a passo"><ol><li>Preencha e toque em <b>Enviar</b> normalmente: o registro fica <b>na fila</b>.</li><li>Com o app aberto, ele envia sozinho quando a internet volta e a cada 30 minutos.</li></ol></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="erros">
+    <h2>Erros que podem acontecer (e já estão tratados)</h2>
+    <p class="sub">Se aparecer uma destas mensagens, o app já sabe lidar. Nada do que foi preenchido se perde.</p>
+    <table class="tabela">
+      <thead><tr><th>Situação</th><th>O que o app faz</th><th>O que você faz</th></tr></thead>
+      <tbody>
+        <tr><td data-rotulo="Situação">Sem internet ao enviar</td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Guarda o registro <b>na fila</b> no aparelho e mostra o aviso “na fila”.</td><td data-rotulo="O que você faz">Nada. Deixe o app aberto quando tiver sinal, ou toque em <b>Tentar agora</b>.</td></tr>
+        <tr><td data-rotulo="Situação">Envio falhou</td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Mostra o aviso “falhou” com o motivo, mantém o registro salvo e tenta de novo depois.</td><td data-rotulo="O que você faz">Leia o motivo. Se for um campo faltando, corrija e envie de novo.</td></tr>
+        <tr><td data-rotulo="Situação">Campo obrigatório vazio</td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Não envia e lista o que falta (ex.: título, motivo da não realização).</td><td data-rotulo="O que você faz">Preencha o que foi indicado.</td></tr>
+        <tr><td data-rotulo="Situação">Passagem do turno já enviada por outra pessoa</td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Avisa antes de substituir. A versão anterior fica no histórico.</td><td data-rotulo="O que você faz">Confira com o colega antes de confirmar.</td></tr>
+        <tr><td data-rotulo="Situação"><span class="msg">O app foi atualizado…</span></td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Recarrega sozinho para a versão nova quando uma parte antiga não existe mais.</td><td data-rotulo="O que você faz">Se a mensagem continuar, feche o app e abra de novo.</td></tr>
+        <tr><td data-rotulo="Situação"><span class="msg">Não foi possível abrir esta tela</span></td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Mostra a mensagem em vez de travar; os rascunhos continuam salvos.</td><td data-rotulo="O que você faz">Confira a internet e toque em <b>Tentar de novo</b>.</td></tr>
+        <tr><td data-rotulo="Situação"><span class="msg">Não foi possível conferir o aceite</span></td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> No primeiro acesso sem internet, não libera as telas até registrar o aceite.</td><td data-rotulo="O que você faz">Conecte-se e toque em <b>Tentar de novo</b>. Depois do aceite, o app abre sem internet.</td></tr>
+        <tr><td data-rotulo="Situação">Sair com registros não enviados</td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Avisa antes de sair. Os rascunhos ficam guardados para quando você entrar de novo.</td><td data-rotulo="O que você faz">Envie antes de sair, se tiver internet.</td></tr>
+        <tr><td data-rotulo="Situação">Celular compartilhado</td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Cada pessoa vê e envia só os próprios rascunhos.</td><td data-rotulo="O que você faz">Saia da conta ao entregar o celular.</td></tr>
+        <tr><td data-rotulo="Situação">Foto muito grande</td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Comprime a foto no aparelho antes de guardar e enviar.</td><td data-rotulo="O que você faz">Nada.</td></tr>
+        <tr><td data-rotulo="Situação">Esqueceu a senha ou acesso inativo</td><td data-rotulo="O que o app faz"><span class="tag">Tratado</span> Bloqueia o acesso e não mostra dados.</td><td data-rotulo="O que você faz">Peça ao administrador uma senha provisória nova ou a reativação.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <p class="sub">Achou um erro, algo confuso ou tem uma ideia? Conte para a gente. Informe a <b>versão do app</b> (aparece em Meu perfil e na tela de login).</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Relatar um erro</h3>
+        <p>Use o modelo do Anexo III: o que você fez, o que aconteceu e o que esperava. Um print ajuda, sem senhas nem dados de outras pessoas.</p>
+        <a class="botao" href="https://github.com/4Diovanni/skyrail-manutencao/issues/new?template=relatorio-de-erro.yml" target="_blank" rel="noopener">Abrir relatório de erro</a>
+      </div>
+      <div class="card">
+        <h3>Sugestão ou comentário</h3>
+        <p>Ideias para deixar o app mais rápido ou mais claro no dia a dia. Toda sugestão é lida.</p>
+        <a class="botao sec" href="https://github.com/4Diovanni/skyrail-manutencao/issues/new?title=Sugest%C3%A3o%3A%20&amp;body=Vers%C3%A3o%20do%20app%3A%20%0A%0AO%20que%20poderia%20melhorar%3A%20%0A%0APor%20qu%C3%AA%3A%20" target="_blank" rel="noopener">Enviar sugestão</a>
+      </div>
+    </div>
+    <p class="aviso">Os dois botões abrem o GitHub e pedem uma conta gratuita. Quem não tiver conta pode mandar pelo canal oficial com a supervisão. Não escreva nomes, matrículas ou senhas: o que for enviado ali fica público.</p>
+  </section>
+</main>
+
+<footer>SkyRail L17 Manutenção · guia de uso · versão do app 0.2.0</footer>
+</body>
+</html>
