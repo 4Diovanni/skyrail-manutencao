@@ -19,14 +19,14 @@ O que mudou para o usuário:
 - **Documentos do turno:** qualquer usuário ativo vê os PDFs do turno (antes cada um via só os seus).
 - **Corretiva:** saiu o campo "Resultado (opcional)".
 - **Depois de uma atualização do app**, gerar PDF não falha mais com "Failed to fetch dynamically imported module".
+- **Política de uso:** no primeiro acesso, a pessoa lê a política e aceita; o aceite fica registrado com a data do
+  servidor e a versão do texto (texto oficial do contratante, versão 1). Para reler, menu **Política de uso**.
+- **Avisos na própria tela** no lugar das janelas de alerta, e a hora da **última sincronização** no menu.
+- **Login mais rápido no 4G:** as telas são carregadas só quando abertas.
 
 O que não mudou:
 
 - Regras de preenchimento, modelos de PDF e checklists das preventivas.
-
-Ainda falta nesta versão:
-
-- Tela da política de uso com aceite registrado: aguardando o texto da política.
 
 ## 0.1.0 — base do Marco 1
 

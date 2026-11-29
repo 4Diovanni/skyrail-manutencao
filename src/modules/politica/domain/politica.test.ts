@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chaveAceiteLocal, precisaAceitar, SECOES, textoDataAceite, VERSAO_POLITICA } from './politica'
+import { chaveAceiteLocal, precisaAceitar, SECOES, TEXTO_PROVISORIO, textoDataAceite, VERSAO_POLITICA } from './politica'
 
 describe('precisaAceitar', () => {
   it('pede aceite no primeiro acesso', () => {
@@ -18,6 +18,11 @@ describe('texto da política', () => {
     expect(VERSAO_POLITICA.length).toBeGreaterThan(0)
     expect(SECOES.length).toBeGreaterThan(0)
     expect(SECOES.every((s) => s.titulo && s.paragrafos.length)).toBe(true)
+  })
+  it('usa o texto oficial do contratante, não o provisório', () => {
+    expect(TEXTO_PROVISORIO).toBe(false)
+    expect(VERSAO_POLITICA).not.toMatch(/provis/)
+    expect(SECOES.flatMap((s) => s.paragrafos).join(' ')).toContain('Registro de Empregado (RE)')
   })
 })
 

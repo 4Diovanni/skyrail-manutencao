@@ -1,31 +1,20 @@
 /**
  * Política de uso do app (Anexo I, item 2c do contrato).
  *
- * O texto oficial é do contratante e ainda não foi entregue (Cláusula 8.2). Até lá vale este texto
- * PROVISÓRIO, que só explica o funcionamento do aceite. Quando o texto oficial chegar:
- *   1. troque SECOES pelo texto recebido;
- *   2. mude VERSAO_POLITICA (ex.: '1') e TEXTO_PROVISORIO para false.
- * Com a versão nova, todos aceitam de novo no próximo acesso.
+ * Texto oficial fornecido pelo contratante (Cláusula 8.2), versão 1. Se o texto mudar:
+ * troque SECOES e aumente VERSAO_POLITICA ('2', '3'...). Com a versão nova, todos aceitam
+ * de novo no próximo acesso.
  */
-export const VERSAO_POLITICA = '0-provisoria'
-export const TEXTO_PROVISORIO = true
+export const VERSAO_POLITICA = '1'
+export const TEXTO_PROVISORIO = false
 
 export type SecaoPolitica = { titulo: string; paragrafos: string[] }
 
 export const SECOES: SecaoPolitica[] = [
   {
-    titulo: 'Texto provisório',
+    titulo: 'Política de uso do aplicativo',
     paragrafos: [
-      'Esta é uma versão de testes. O texto oficial da política de uso será fornecido pelo contratante e substituirá este conteúdo.',
-      'Quando o texto oficial for publicado, o app pedirá um novo aceite no próximo acesso.',
-    ],
-  },
-  {
-    titulo: 'Como funciona o aceite',
-    paragrafos: [
-      'O app só libera as telas depois que você lê e aceita a política.',
-      'O aceite fica registrado com o seu usuário, a data e a hora do servidor e a versão do texto.',
-      'Você pode ler a política de novo a qualquer momento pelo menu, em "Política de uso".',
+      'Ao acessar este aplicativo corporativo, você declara estar ciente e concordar integralmente com as políticas internas de segurança da informação da empresa, autorizando o uso, a coleta e o tratamento do seu nome, Registro de Empregado (RE) e assinatura digital, bem como concedendo acesso total aos seus dados vinculados à plataforma para fins operacionais e de auditoria.',
     ],
   },
 ]
