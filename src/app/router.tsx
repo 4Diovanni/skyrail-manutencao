@@ -5,6 +5,7 @@ import { MeuPerfilPage } from '../auth/MeuPerfilPage'
 import { RequireAuth } from '../auth/RequireAuth'
 import { TrocarSenhaPage } from '../auth/TrocarSenhaPage'
 import { importarModulo } from '../lib/versaoNova'
+import { ErroTela } from './ErroTela'
 
 /**
  * Telas carregadas sob demanda: a tela de login abre sem o resto do app; depois do login vêm o menu
@@ -19,10 +20,12 @@ export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   {
     element: <RequireAuth />,
+    errorElement: <ErroTela />,
     children: [
       { path: 'trocar-senha', element: <TrocarSenhaPage /> },
       {
         lazy: tela(() => import('./AppLayout'), 'AppLayout'),
+        errorElement: <ErroTela />,
         children: [
           { index: true, element: <Navigate to="/relatorio" replace /> },
           { path: 'preventivas', lazy: tela(() => import('../modules/preventivas/ui/PreventivasPage'), 'PreventivasPage') },
